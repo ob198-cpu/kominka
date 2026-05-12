@@ -1,0 +1,583 @@
+:root {
+  --ink: #252724;
+  --muted: #68675d;
+  --paper: #fbf8f1;
+  --paper-2: #f1eadc;
+  --clay: #b08a57;
+  --moss: #50623f;
+  --cedar: #4b3b2d;
+  --line: rgba(66, 58, 46, .18);
+  --shadow: 0 22px 60px rgba(47, 38, 26, .16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  line-height: 1.75;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  padding: 12px clamp(18px, 4vw, 56px);
+  background: rgba(251, 248, 241, .88);
+  border-bottom: 1px solid rgba(72, 64, 50, .12);
+  backdrop-filter: blur(14px);
+}
+
+.brand img {
+  width: auto;
+  max-width: 148px;
+  height: 56px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand span {
+  display: grid;
+  gap: 0;
+  line-height: 1.1;
+}
+
+.brand strong {
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 23px;
+  letter-spacing: .08em;
+}
+
+.brand small {
+  color: var(--clay);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3b382f;
+}
+
+.site-nav a {
+  position: relative;
+  padding-block: 8px;
+}
+
+.site-nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  content: "";
+  background: var(--clay);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .24s ease;
+}
+
+.site-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  margin: 5px 0;
+  background: var(--ink);
+}
+
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-media,
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media {
+  z-index: -2;
+  background: url("assets/hero-kominka.svg") center / cover no-repeat;
+  transform: scale(1.02);
+}
+
+.hero-overlay {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(22, 24, 20, .72), rgba(31, 30, 22, .44) 43%, rgba(251, 248, 241, .08)),
+    linear-gradient(0deg, rgba(31, 33, 25, .24), rgba(31, 33, 25, .05));
+}
+
+.hero-content {
+  width: min(760px, calc(100% - 36px));
+  margin-left: clamp(18px, 8vw, 112px);
+  padding-top: 78px;
+  color: #fffaf1;
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 12px;
+  color: var(--clay);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(46px, 8vw, 92px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+}
+
+.lead {
+  width: min(640px, 100%);
+  margin: 24px 0 0;
+  font-size: clamp(16px, 2vw, 19px);
+  color: rgba(255, 250, 241, .94);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 800;
+  letter-spacing: .03em;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button.primary {
+  color: #fffaf1;
+  background: var(--moss);
+  box-shadow: 0 14px 30px rgba(33, 44, 25, .24);
+}
+
+.button.secondary {
+  color: #fffaf1;
+  border-color: rgba(255, 250, 241, .5);
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(8px);
+}
+
+.section {
+  padding: clamp(72px, 9vw, 116px) 0;
+}
+
+.section-inner {
+  width: min(1120px, calc(100% - 36px));
+  margin-inline: auto;
+}
+
+.intro {
+  background: #fffaf3;
+  border-bottom: 1px solid var(--line);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: clamp(28px, 7vw, 90px);
+  align-items: start;
+}
+
+h2 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+
+.intro p:last-child {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 36px;
+}
+
+.services {
+  background:
+    linear-gradient(180deg, var(--paper), #f8f1e5);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.service-grid article {
+  min-height: 270px;
+  padding: 26px;
+  background: rgba(255, 252, 246, .82);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 14px 32px rgba(58, 49, 34, .08);
+}
+
+.service-number {
+  color: var(--clay);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+h3 {
+  margin: 14px 0 10px;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.service-grid p,
+.flow-list p,
+.case-card span,
+.cta p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.works {
+  color: #fffaf1;
+  background: #303329;
+}
+
+.works .section-kicker {
+  color: #d2b07b;
+}
+
+.works-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.2fr;
+  gap: clamp(32px, 7vw, 82px);
+  align-items: start;
+}
+
+.case-list {
+  display: grid;
+  gap: 14px;
+}
+
+.case-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid rgba(255, 250, 241, .15);
+  border-radius: 8px;
+  background: rgba(255, 250, 241, .06);
+}
+
+.case-image {
+  min-height: 126px;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+}
+
+.case-stay {
+  background-image: linear-gradient(135deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .38)), url("assets/hero-kominka.svg");
+}
+
+.case-shop {
+  background-image:
+    linear-gradient(135deg, rgba(80, 98, 63, .25), rgba(0, 0, 0, .34)),
+    radial-gradient(circle at 24% 28%, #d7bd86 0 10%, transparent 11%),
+    linear-gradient(135deg, #7a5d3f, #2f3029);
+}
+
+.case-home {
+  background-image:
+    linear-gradient(135deg, rgba(176, 138, 87, .22), rgba(0, 0, 0, .32)),
+    linear-gradient(120deg, #d9ccb4 0 34%, #75855e 35% 54%, #3f3529 55%);
+}
+
+.case-card p {
+  margin: 0;
+  color: #d2b07b;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.case-card h3 {
+  margin-top: 4px;
+}
+
+.flow {
+  background: #fffaf3;
+}
+
+.flow-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.flow-list li {
+  position: relative;
+  padding: 28px 22px;
+  border-top: 3px solid var(--moss);
+  background: var(--paper);
+}
+
+.flow-list span {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  color: #fff;
+  background: var(--cedar);
+  border-radius: 50%;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.cta {
+  padding: clamp(64px, 9vw, 108px) 0;
+  background:
+    linear-gradient(90deg, rgba(251, 248, 241, .94), rgba(241, 234, 220, .72)),
+    url("assets/hero-kominka.svg") center / cover no-repeat;
+}
+
+.cta-inner {
+  display: grid;
+  grid-template-columns: 180px minmax(0, .95fr) minmax(320px, .85fr);
+  gap: 34px;
+  align-items: start;
+  width: min(1120px, calc(100% - 36px));
+  margin-inline: auto;
+  padding: clamp(24px, 4vw, 42px);
+  background: rgba(255, 252, 246, .9);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.contact-form {
+  display: grid;
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #514a3c;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px 13px;
+  color: var(--ink);
+  background: #fffdf8;
+  border: 1px solid rgba(66, 58, 46, .24);
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px clamp(18px, 4vw, 56px);
+  color: #fffaf1;
+  background: #24261f;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    height: 70px;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 70px;
+    right: 18px;
+    left: 18px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    background: rgba(255, 252, 246, .98);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 12px;
+  }
+
+  .intro-grid,
+  .works-layout,
+  .cta-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-inner > img {
+    width: 180px;
+  }
+
+  .service-grid,
+  .flow-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .brand img {
+    max-width: 126px;
+    height: 50px;
+  }
+
+  .brand strong {
+    font-size: 20px;
+  }
+
+  .brand small {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 760px;
+    align-items: end;
+  }
+
+  .hero-overlay {
+    background:
+      linear-gradient(0deg, rgba(21, 22, 18, .84), rgba(21, 22, 18, .2)),
+      linear-gradient(90deg, rgba(21, 22, 18, .48), rgba(21, 22, 18, .08));
+  }
+
+  .hero-content {
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    padding: 0 0 54px;
+  }
+
+  .hero-actions,
+  .footer {
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .service-grid,
+  .flow-list,
+  .case-card {
+    grid-template-columns: 1fr;
+  }
+
+  .service-grid article {
+    min-height: auto;
+  }
+
+  .case-image {
+    min-height: 180px;
+  }
+
+  .cta-inner {
+    padding: 22px;
+  }
+}
